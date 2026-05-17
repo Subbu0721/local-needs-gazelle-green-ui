@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+target/
+out/
+*.tsbuildinfo
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.h2.db
+*.mv.db
+*.trace.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local tools/caches
+.tools/
+.m2/
+.tanstack/
+.github/java-upgrade/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

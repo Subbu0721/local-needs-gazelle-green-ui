@@ -1,0 +1,5 @@
+Use mobile device GPS
+Turn on Windows location services
+Allow precise location in browser
+Connect to Wi-Fi instead of only LAN/IP-based location
+Use Google Maps Geolocation API for production

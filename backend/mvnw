@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+set -e
+MAVEN_VERSION=3.9.9
+WRAPPER_DIR="$HOME/.m2/wrapper/dists/apache-maven-$MAVEN_VERSION"
+MAVEN_HOME="$WRAPPER_DIR/apache-maven-$MAVEN_VERSION"
+MVN_EXE="$MAVEN_HOME/bin/mvn"
+if [ ! -x "$MVN_EXE" ]; then
+  echo "Maven Wrapper: Maven $MAVEN_VERSION not found. Downloading to $WRAPPER_DIR ..."
+  mkdir -p "$WRAPPER_DIR"
+  ZIP="$WRAPPER_DIR/apache-maven-$MAVEN_VERSION-bin.zip"
+  if command -v curl >/dev/null 2>&1; then
+    curl -L "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip" -o "$ZIP"
+  else
+    wget "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip" -O "$ZIP"
+  fi
+  unzip -q "$ZIP" -d "$WRAPPER_DIR"
+fi
+exec "$MVN_EXE" "$@"
